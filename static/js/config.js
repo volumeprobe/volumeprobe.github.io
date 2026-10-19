@@ -4,8 +4,8 @@
  */
 window.VOLUMEPROBE_CONFIG = {
   links: {
-    paper: "",
-    arxiv: "",
+    paper: "https://arxiv.org/pdf/2610.13915",
+    arxiv: "https://arxiv.org/abs/2610.13915",
     code: "https://github.com/JK-Liu7/VolumeProbe"
   },
   images: {
@@ -23,5 +23,10 @@ window.VOLUMEPROBE_CONFIG = {
     method: "static/videos/volumeprobe-how-it-works.mp4?v=20261013-sampling-labels",
     methodPoster: "static/images/method-poster.jpg?v=20261013-sampling-labels"
   },
-  bibtex: ""                   // Paste a multiline entry between backticks.
+  bibtex: `@article{liu2026look,
+  title={Where to Look Matters: Rethinking Sub-Volume Sampling in 3D Medical Self-supervised Learning},
+  author={Liu, Junkai and Zhang, Le},
+  journal={arXiv preprint arXiv:2610.13915},
+  year={2026}
+}`
 };
