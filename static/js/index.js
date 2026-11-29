@@ -172,20 +172,64 @@
   window.addEventListener("scroll", syncBackToTop, { passive: true });
   syncBackToTop();
 
-  if ("IntersectionObserver" in window) {
-    const navLinks = [...document.querySelectorAll(".nav-links a")];
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        navLinks.forEach(link => {
-          if (link.hash === `#${entry.target.id}`) link.setAttribute("aria-current", "location");
-          else link.removeAttribute("aria-current");
-        });
-      }
-    }, { rootMargin: "-15% 0px -65% 0px", threshold: 0 });
+  const navigation = document.querySelector(".site-nav");
+  const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const sections = navLinks.map(link => document.getElementById(link.hash.slice(1))).filter(Boolean);
+  let navigationFrame = 0;
+  let activeId;
+  const updateNavigation = () => {
+    navigationFrame = 0;
+    const activationLine = Math.max(
+      navigation.getBoundingClientRect().bottom + 16,
+      parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+    );
+    let nextId = "";
+    // Read current geometry so long sections and late-loading figures stay accurate.
+    for (const section of sections) {
+      const rect = section.getBoundingClientRect();
+      if (rect.height && rect.top <= activationLine + 2) nextId = section.id;
+    }
+    const scroller = document.scrollingElement || document.documentElement;
+    const viewportHeight = document.documentElement.clientHeight;
+    const lastSection = sections[sections.length - 1];
+    if (scroller.scrollTop > 0 && Math.ceil(scroller.scrollTop + viewportHeight) >= scroller.scrollHeight - 3 &&
+        lastSection?.getBoundingClientRect().top < viewportHeight) nextId = lastSection.id;
+    if (nextId === activeId) return;
+    activeId = nextId;
     navLinks.forEach(link => {
-      const section = document.querySelector(link.hash);
-      if (section) observer.observe(section);
+      if (activeId && link.hash === `#${activeId}`) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
     });
+  };
+  const scheduleNavigationUpdate = () => {
+    if (!navigationFrame) navigationFrame = requestAnimationFrame(updateNavigation);
+  };
+  window.addEventListener("scroll", scheduleNavigationUpdate, { passive: true });
+  window.addEventListener("resize", scheduleNavigationUpdate, { passive: true });
+  window.addEventListener("hashchange", scheduleNavigationUpdate);
+  window.addEventListener("pageshow", scheduleNavigationUpdate);
+  window.addEventListener("load", scheduleNavigationUpdate);
+  document.addEventListener("load", scheduleNavigationUpdate, true);
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(scheduleNavigationUpdate);
+    [document.body, navigation, ...sections].forEach(element => observer.observe(element));
   }
+  document.fonts?.ready.then(scheduleNavigationUpdate);
+  scheduleNavigationUpdate();
+
+  const researchDropdown = document.querySelector(".research-dropdown");
+  document.addEventListener("click", event => {
+    if (!researchDropdown?.open || !(event.target instanceof Node)) return;
+    const selectedLink = event.target instanceof Element && event.target.closest("a[href]");
+    if (!researchDropdown.contains(event.target) || selectedLink) researchDropdown.open = false;
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !researchDropdown?.open) return;
+    const ownsFocus = researchDropdown.contains(document.activeElement);
+    researchDropdown.open = false;
+    if (ownsFocus) {
+      researchDropdown.querySelector("summary").focus({ preventScroll: true });
+      event.preventDefault();
+    }
+  });
 })();
