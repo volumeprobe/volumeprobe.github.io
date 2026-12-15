@@ -72,6 +72,38 @@
   setupReveals();
 
   const config = window.VOLUMEPROBE_CONFIG || {};
+  // Request one badge per published page load. Previews count only in this browser.
+  function countPageView() {
+    const link = document.querySelector(".visitor-count");
+    if (!link || !config.visitors) return;
+    const { publicURL, pageId } = config.visitors;
+    const page = new URL(location.href);
+    page.hash = page.search = "";
+    page.pathname = page.pathname.replace(/\/index\.html$/, "/");
+    if (page.href !== publicURL) {
+      link.querySelector(".visitor-scope").textContent = "Local preview only";
+      link.title = "Preview page views in this browser only";
+      try {
+        const key = pageId + ".preview";
+        const views = (Number(localStorage.getItem(key)) || 0) + 1;
+        localStorage.setItem(key, String(views));
+        link.querySelector(".visitor-value").textContent = views.toLocaleString("en-US");
+      } catch {
+        link.title = "Local storage is unavailable";
+      }
+      return;
+    }
+    const badge = link.querySelector("img");
+    const url = new URL("https://visitor-badge.laobi.icu/badge");
+    url.search = new URLSearchParams({
+      page_id: pageId, left_text: "visitors", left_color: "#454d6c", right_color: "#466caf", radius: "5"
+    });
+    badge.addEventListener("load", () => { badge.hidden = false; }, { once: true });
+    badge.addEventListener("error", () => { link.title = "Page view count unavailable"; }, { once: true });
+    badge.src = url.href;
+  }
+  countPageView();
+
   for (const key of ["paper", "arxiv", "code"]) {
     const link = document.getElementById(`${key}-link`);
     const href = (config.links?.[key] || "").trim();
@@ -218,6 +250,14 @@
   scheduleNavigationUpdate();
 
   const researchDropdown = document.querySelector(".research-dropdown");
+  const closeResearch = () => {
+    researchDropdown.open = false;
+    researchDropdown.querySelector("summary").focus({ preventScroll: true });
+  };
+  researchDropdown.querySelector(".research-close").addEventListener("click", closeResearch);
+  researchDropdown.addEventListener("focusout", event => {
+    if (event.relatedTarget && !researchDropdown.contains(event.relatedTarget)) researchDropdown.open = false;
+  });
   document.addEventListener("click", event => {
     if (!researchDropdown?.open || !(event.target instanceof Node)) return;
     const selectedLink = event.target instanceof Element && event.target.closest("a[href]");
@@ -225,11 +265,7 @@
   });
   document.addEventListener("keydown", event => {
     if (event.key !== "Escape" || !researchDropdown?.open) return;
-    const ownsFocus = researchDropdown.contains(document.activeElement);
-    researchDropdown.open = false;
-    if (ownsFocus) {
-      researchDropdown.querySelector("summary").focus({ preventScroll: true });
-      event.preventDefault();
-    }
+    closeResearch();
+    event.preventDefault();
   });
 })();

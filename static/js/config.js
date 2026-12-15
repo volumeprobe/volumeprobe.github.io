@@ -8,6 +8,11 @@ window.VOLUMEPROBE_CONFIG = {
     arxiv: "https://arxiv.org/abs/2610.13915",
     code: "https://github.com/JK-Liu7/VolumeProbe"
   },
+  // Keep this badge ID stable if the public site moves.
+  visitors: {
+    publicURL: "https://volumeprobe.github.io/",
+    pageId: "volumeprobe.github.io.project-page"
+  },
   images: {
     teaser: "static/images/Teaser.png",                // Figure 1: static/images/teaser.png
     motivation: "static/images/Motivation_analysis.png",            // Figure 2: static/images/motivation.png

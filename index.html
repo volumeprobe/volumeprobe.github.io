@@ -14,18 +14,18 @@
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
   <link rel="stylesheet" href="static/css/academicons.min.css">
-  <link rel="stylesheet" href="static/css/index.css?v=20261129-navigation">
+  <link rel="stylesheet" href="static/css/index.css?v=20261216-research">
   <link rel="stylesheet" href="static/css/figure-lightbox.css">
   <link rel="stylesheet" href="static/css/results.css?v=20261013-disclosures">
   <link rel="stylesheet" href="static/css/performance-bars.css">
   <link rel="stylesheet" href="static/css/method-player.css?v=20261013-playback-recovery">
   <link rel="stylesheet" href="static/css/analysis-interactive.css?v=20261012-analysis7">
-  <script src="static/js/config.js?v=20261214-neurips" defer></script>
+  <script src="static/js/config.js?v=20261216-visitors" defer></script>
   <script src="static/js/results-data.js" defer></script>
   <script src="static/js/results.js?v=20261013-disclosures" defer></script>
   <script src="static/js/performance-bars.js" defer></script>
   <script src="static/js/figure-lightbox.js?v=20261012-analysis" defer></script>
-  <script src="static/js/index.js?v=20261129-navigation" defer></script>
+  <script src="static/js/index.js?v=20261216-research" defer></script>
   <script src="static/js/analysis-regions.js?v=20261012-analysis7" defer></script>
   <script src="static/js/analysis-cases.js?v=20261012-analysis4" defer></script>
   <script src="static/js/analysis-interactive.js?v=20261012-analysis6" defer></script>
@@ -44,15 +44,51 @@
         <a href="#analysis">Analysis</a>
       </div>
       <details class="research-dropdown">
-        <summary>More Research<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></summary>
-        <ul class="research-menu" aria-label="More research project websites">
-          <li><a href="https://meduet.github.io/" target="_blank" rel="noopener noreferrer">MeDUET</a></li>
-          <li><a href="https://copedit.github.io/" target="_blank" rel="noopener noreferrer">CoPeDiT</a></li>
-          <li><a href="https://cardiofad.github.io/" target="_blank" rel="noopener noreferrer">CardioFAD</a></li>
-          <li><a href="https://volumeprobe.github.io/" target="_blank" rel="noopener noreferrer">VolumeProbe</a></li>
-          <li><a href="https://spira-project.github.io/" target="_blank" rel="noopener noreferrer">SPIRA</a></li>
-          <li><a href="https://streamrefine.github.io/" target="_blank" rel="noopener noreferrer">StreamRefine</a></li>
-        </ul>
+        <summary>
+          <svg class="research-flask" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v7l-6 9a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2l-6-9V3M7 15h10"/></svg>
+          More Research
+          <svg class="chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+        </summary>
+        <div class="research-menu">
+          <div class="research-header">
+            <strong id="research-title">Research Projects</strong>
+            <button class="research-close" type="button" aria-label="Close More Research">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+            </button>
+          </div>
+          <ul aria-labelledby="research-title">
+            <li><a href="https://meduet.github.io/" target="_blank" rel="noopener noreferrer">
+              <img class="work-icon" src="static/images/projects/meduet.svg" width="34" height="34" alt="">
+              <strong>MeDUET</strong><span class="work-venue venue-arxiv">arXiv 2026</span>
+              <span class="work-description">Unified 3D medical image synthesis and analysis</span>
+            </a></li>
+            <li><a href="https://copedit.github.io/" target="_blank" rel="noopener noreferrer">
+              <img class="work-icon" src="static/images/projects/copedit.svg" width="34" height="34" alt="">
+              <strong>CoPeDiT</strong><span class="work-venue venue-tmlr">TMLR 2026</span>
+              <span class="work-description">Reconstructing missing MRI slices and modalities</span>
+            </a></li>
+            <li><a href="https://cardiofad.github.io/" target="_blank" rel="noopener noreferrer">
+              <img class="work-icon" src="static/images/projects/cardiofad.svg" width="34" height="34" alt="">
+              <strong>CardioFAD</strong><span class="work-venue venue-neurips">NeurIPS 2026</span>
+              <span class="work-description">Generating cardiac motion from a single scan</span>
+            </a></li>
+            <li><a href="#top" aria-current="page">
+              <img class="work-icon" src="static/images/favicon.svg" width="34" height="34" alt="">
+              <strong>VolumeProbe</strong><span class="work-venue venue-neurips">NeurIPS 2026</span>
+              <span class="work-description">Choosing 3D crops for self-supervised learning</span>
+            </a></li>
+            <li><a href="https://spira-project.github.io/" target="_blank" rel="noopener noreferrer">
+              <img class="work-icon" src="static/images/projects/spira.svg" width="34" height="34" alt="">
+              <strong>SPIRA</strong><span class="work-venue venue-arxiv">arXiv 2026</span>
+              <span class="work-description">Selecting useful context for 3D image translation</span>
+            </a></li>
+            <li><a href="https://github.com/JK-Liu7/StreamRefine" target="_blank" rel="noopener noreferrer">
+              <img class="work-icon" src="static/images/projects/streamrefine.svg" width="34" height="34" alt="">
+              <strong>StreamRefine</strong><span class="work-venue">Preprint 2026</span>
+              <span class="work-description">Learning when to stop refining a translated scan</span>
+            </a></li>
+          </ul>
+        </div>
       </details>
     </div>
   </nav>
@@ -268,8 +304,13 @@
     <div class="container">
       <div class="columns is-centered">
         <div class="column is-8">
-          <div class="content">
+          <div class="content has-text-centered">
             <p>The website template is borrowed from <a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener noreferrer">Nerfies website template</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+            <a class="visitor-count" href="https://laobi.icu/" target="_blank" rel="noopener noreferrer" title="About the page view counter">
+              <img hidden referrerpolicy="no-referrer" alt="VolumeProbe page views" fetchpriority="low">
+              <span class="visitor-fallback">visitors<span class="visitor-value">—</span></span>
+              <span class="visitor-scope">VolumeProbe project page only</span>
+            </a>
           </div>
         </div>
       </div>
