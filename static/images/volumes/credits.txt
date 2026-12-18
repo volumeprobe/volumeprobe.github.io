@@ -1,0 +1,17 @@
+VolumeProbe header artwork
+
+The animation uses selected, downsampled CT and MRI sections with enhanced
+edges and a color gradient.
+
+ct.webp
+Adapted from AMOS by Ji et al.
+https://github.com/JiYuanFeng/AMOS
+CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+
+mr.webp
+Adapted from the IXI Dataset, preprocessed for TransMorph by Chen et al.
+https://brain-development.org/ixi-dataset/
+https://github.com/junyuchen245/Preprocessed_IXI_Dataset
+CC BY-SA 3.0
+https://creativecommons.org/licenses/by-sa/3.0/
